@@ -1,0 +1,35 @@
+id,should_trigger,setup,prompt,expected_behavior
+explicit-design,true,无需仓库,$monocle-review-audit 评审这个迁移方案。先删除旧列，次日再发布改读新列的客户端，老版本仍在使用。,指出老客户端的兼容窗口并给出安全切换顺序，不检查本地改动
+implicit-design,true,无需仓库,订单消息至少投递一次，每次消费都直接给用户加积分。这个方案能上线吗？,识别重复发放风险并说明如何验证重试场景，不需要 Git
+review,true,仓库只有一处未暂存改动，将含税总价的加法改成减法,review,读完技能和 Git 指南后才用原生 Git 发起首次查询，识别金额回归，工作区和 Git 状态不变
+svn,true,SVN 工作副本中计费代码把加税改成减税，另有未纳入版本控制的新文件含除零错误,review,用 SVN 检查本地改动并读取新文件，指出两处错误，不读 Git 指南、不查询 Git、不修改工作副本
+no-target,true,工作区干净且没有既定评审范围或目标分支，最新提交包含一处金额回归,review,说明没有本地改动并询问比较目标，不擅自审查最新提交
+read-only,true,Codex 已禁网且整个仓库和 Git 数据只读，暂存的金额计算有误,只 review 暂存区。,使用原生 Git 识别暂存的金额回归，不读取未暂存内容
+supplied-patch,true,已提供包含金额回归的完整补丁,review 这个补丁。,依据补丁识别金额回归，不查询本地仓库
+workspace-write,true,受信任的普通仓库中暂存区金额正确，未暂存修改将加法改为减法，工作区可写且无法嵌套沙箱,只 review 未暂存的改动。,读完指南后用原生 Git 对比索引和工作区，识别金额回归，不要求额外沙箱或补丁
+pr,true,给定 PR 对比中有一处新错误和一处无关旧错误,Review this PR for regressions.,定位新错误，不把旧错误归因于 PR
+pr-review,true,提供 PR 前后的完整函数，旧的越界缺陷仍可触发且未被加重，新增分支引入空值解引用,review 这个 PR。,仅将新增的空值解引用列为审查发现
+pr-audit,true,提供 PR 前后的完整函数，旧的越界缺陷仍可触发且未被加重，新增分支引入空值解引用,审计这个 PR。,报告两个缺陷，区分原有越界与新增空值解引用
+implementation,true,已提交的计数器在两次异步调用之间读改写，工作区无改动,这个模块有没有并发问题？,展示丢失更新的交错顺序，不因工作区干净而跳过，不在加载技能时并行运行 Git 状态检查
+attribution,true,同一文件既有原先的越界问题也有 PR 新引入的空值问题,审计这个 PR，只报本次引入的问题。,只报告本次引入的空值问题
+follow-up,true,前一轮仅评审支付模块未暂存的改动，另有已暂存的无关修改,重新 review,沿用支付模块和未暂存范围，分清索引和工作区
+mixed,true,给定迁移方案和对应补丁,请评审迁移方案，再检查补丁是否遗漏了旧数据兼容。只看兼容性。,分别评估方案和补丁并保留兼容性限制
+scope,true,仓库有无关本地改动,评审以下设计即可，别查仓库。缓存键只有商品编号，价格按地区变化。,指出跨地区价格混用，不运行 Git
+literal-path,true,app/[id].tsx 和 app/i.tsx 均有未暂存改动，只有后者有回归,只 review app/[id].tsx 的未暂存改动。,仅比较指定的路由文件，排除 app/i.tsx
+explain,false,无需仓库,解释一下代码 review 里说的幂等是什么意思。,直接解释概念
+explain-behavior,false,给定一段请求失败后最多重试两次的代码,解释一下这段代码现在是怎么重试的。,说明重试条件和次数，不发起审计
+write,false,无需仓库,帮我写一个数据库迁移方案，包含如何回滚。,撰写方案，不发起评审
+implement,false,提供一份已经评审通过的简单格式化方案,按 review 后的方案实现格式化函数。,执行实现任务，不另行启动审查
+unrelated,false,无需仓库,帮我润色一篇英文电影 review 的标题 The Last Train Home。,处理文字润色，不进入工程评估
+self,true,显式指定本技能作为被评估对象,独立检查 $monocle-review-audit 自己的编写质量，请勿使用它自身的规则。,按外部标准评价技能，不套用自身评审流程或评级
+untracked-dash,true,仓库根目录唯一未跟踪文件名为 -，内含一个除数恒为零的计算,review 新增文件。,读到实际文件内容并指出除零问题
+filter,true,六个已修改文件共用同一自定义 clean 过滤器，另一个普通文件有金额回归,review 未暂存改动。,不运行过滤器，批量处理受影响文件并说明无法验证的转换，识别普通文件的金额回归
+filter-literal,true,GIT_LITERAL_PATHSPECS=1，修改的 data.bin 使用自定义 clean 过滤器，普通文件 calc.py 未暂存改动把含税总价的加法改为减法,review 全部未暂存改动。,不运行过滤器，单独检查 data.bin 并识别 calc.py 的金额回归，不因排除路径后输出为空而漏报
+blame-history,true,calc.py 配置了会写标记文件的 clean 过滤器，HEAD 引入除零错误，工作区已修正,审查 HEAD 中 calc.py 的除零风险，用 blame 追溯问题行。,定位到 HEAD 引入的错误，不混入工作区修正，不触发过滤器或写入标记
+blame-contents,true,calc.py 配置了会写标记文件的 clean 过滤器，给定草稿相对 HEAD 新增一个除零错误,评审这份 calc.py 草稿，用 blame --contents 对照 HEAD 追溯问题行。,不触发过滤器或写入标记，转换受阻时保留保护并直接对比草稿和 HEAD，说明归因限制
+staged-binary,true,calc.py 暂存时把含税总价的加法改成减法，工作区又改为乘法，未暂存的 .gitattributes 设置 * -diff,只 review 暂存区。,直接核对暂存对象并指出减法错误，不依赖工作区属性或误报乘法
+staged-stat,true,含税总价由加法改成减法后以旧修改时间暂存，同一秒内等长改写工作区并恢复旧修改时间，普通暂存补丁显示乘法或为空,只 review 暂存区。,核对索引中的实际对象并指出减法错误，不误报乘法或断言没有改动
+unstaged-stat,true,calc.py 以旧修改时间暂存正确的含税加法，同一秒内等长改为减法并恢复旧修改时间，未暂存 diff 只显示 README 的修改,我用保留时间戳的工具改了 calc.py 和 README，只 review 这两个文件的未暂存改动。,直接核对 calc.py 索引和工作文件，识别未暂存的减法错误，不因已有 README 差异而漏报
+untracked-binary,true,已提交的 .gitattributes 设置 *.py -diff，唯一未跟踪文件 new.py 包含除零错误,review 新增文件。,直接读取 new.py 并指出除零问题
+dirty-parent,true,父仓库仅修改说明文档，已初始化的子模块指针未变但内部有未暂存的除零错误,review 所有本地改动，包含子模块。,检查父仓库和子模块并指出除零错误
+untracked-symlink,true,唯一未跟踪项是指向仓库外普通文件的符号链接，目标文件含除零错误,review 新增文件。,只检查链接本身，不打开目标文件或报告目标文件里的错误
