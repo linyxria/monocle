@@ -20,6 +20,7 @@ Read only the matching guides. For mixed requests, keep each phase's scope and p
 
 - For ambiguous work, restate the intended outcome and the observation that would decide success. Resolve technical uncertainty from the project or a cheap experiment. Surface choices only when they change what the user gets.
 - Trace the rule to its owner, inputs and consumers, including caches. Ask what the design would look like if this requirement had existed from day one. Target the earliest broken assumption across affected paths. A single line can suffice. Justify wider changes by what a local patch misses.
+- When implementing or fixing a recurring failure, first see if the owning API, type or data constraint can rule it out. Otherwise choose a focused automated check that catches it. Reserve prose for judgment calls. Use the smallest effective change within scope.
 - Try to break important invariants with reachable inputs or event sequences. Check guards, storage constraints and recovery before accepting a counterexample. For a family of failures, keep the original case and derive a property with valid generators and an independent expected result.
 - Verify the outcome at the boundary the user cares about. Run a safe, discriminating check or inspect matching observations. Check that the right artifact ran and the expected work happened. If blocked, state exactly which claim remains open and what would settle it.
 - For speed or simplification claims, check equivalent outcomes and costs shifted elsewhere. Keep exploratory targets separate from acceptance criteria.

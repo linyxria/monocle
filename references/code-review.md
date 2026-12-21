@@ -9,6 +9,8 @@ Report defects introduced or worsened by the change. Mention unrelated pre-exist
 - Trace changes to permissions, external inputs, sensitive data, and migrations for security or integrity regressions.
 - Check hot paths, I/O, and work that scales with input size for material regressions. Separate measured gains from complexity estimates.
 
+Once the requested scope is covered, spend further effort on a specific unresolved risk, changed code or new evidence. Prefer a discriminating check over rereading the same diff. If no feasible check would change the conclusion, report remaining uncertainty and stop.
+
 ## Output
 
 Combine observations with the same cause and fix. Use these groups in order, omitting empty ones.
