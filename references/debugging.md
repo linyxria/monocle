@@ -1,0 +1,7 @@
+# Debugging
+
+- Pin the failing input, version, environment and observable mismatch. Compare a passing neighbor. For intermittent failures, capture ordering, timing or a seed so you can replay the difference.
+- Follow the actual data from input to symptom. Find the first point where reality diverges from the contract. Use a probe whose result would distinguish the leading explanations. Check that the probe observes the failing artifact and that instrumentation does not hide the failure.
+- When two attempts rely on the same assumption and fail the same check, test that assumption directly before trying another variant. A missing event, stale artifact or wrong measurement boundary can invalidate the whole diagnosis.
+- For diagnosis alone, give the strongest supported cause and the decisive evidence or remaining experiment. For an authorized fix, correct the first wrong decision where the rule belongs. Move responsibility only if the boundary itself causes the failure. A guard belongs where the rejected state is a legitimate possibility. Explain any temporary workaround and its removal condition.
+- Where feasible, show the reproducer failing for the expected reason, then passing on the fix. Check a nearby case and sibling callers. For races, force the problematic interleaving. For integration bugs, verify the actual boundary. Preserve a repeatable regression check under project conventions.

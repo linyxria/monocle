@@ -4,9 +4,10 @@ Report defects introduced or worsened by the change. Mention unrelated pre-exist
 
 ## Checks
 
-- Check compatibility with existing APIs, data, and documentation. For non-trivial changes, verify that tests would catch regressions, including edge cases.
+- Check compatibility with existing APIs, data, and documentation. For non-trivial changes, check whether tests distinguish correct from broken behavior.
+- For a bug fix, verify the test fails for the original reason before the fix and passes after it where feasible. For integration failures, check coverage at the affected boundary.
 - Trace changes to permissions, external inputs, sensitive data, and migrations for security or integrity regressions.
-- Check hot paths, I/O, and work that scales with input size for material performance or resource regressions.
+- Check hot paths, I/O, and work that scales with input size for material regressions. Separate measured gains from complexity estimates.
 
 ## Output
 

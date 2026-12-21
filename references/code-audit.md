@@ -4,9 +4,11 @@ Apply only the attribution limits the user sets, including when auditing a PR. T
 
 ## Checks
 
-- Check which inputs, races, or partial failures can violate invariants or silently leave inconsistent state.
+- For stateful paths identify what must hold, when it must hold, and which writers can violate it. Try short sequences involving retries, reordered completions or partial failure. Distinguish allowed intermediate states from externally visible violations.
+- Group past defects in scope by violated rule. For stateful property-based tests, consider comparing each observable transition with a simple reference model.
+- For critical interactions that examples miss, model the relevant transitions and search for a short counterexample. Map it back to reachable code. State proof assumptions and model bounds. Passing samples or finding no counterexample does not prove a universal claim.
 - Follow data across trust boundaries to check authorization, input handling, and exposure of secrets or personal data.
-- Check bounds on work, timeouts, resource cleanup, and error propagation. Keep fixes consistent with the existing architecture.
+- Check bounds on work, timeouts, resource cleanup, and error propagation. If the architecture itself permits the failure, explain which ownership or boundary change would prevent recurrence.
 
 ## Output
 

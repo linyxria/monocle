@@ -1,3 +1,3 @@
 interface:
-  display_name: "Monocle · 代码审查、审计与方案评审"
-  short_description: "审查代码改动、审计现有实现或评审技术方案，说明风险、证据和验证缺口"
+  display_name: "Monocle"
+  short_description: "开发、排障、重构与性能优化，审查代码和技术方案，用实际结果验证结论"
