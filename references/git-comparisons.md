@@ -1,6 +1,6 @@
 # Comparing Git changes
 
-Use native Git at the repository or submodule root. Respect the requested paths, revisions and staging scope. For a full local review, check staged, unstaged and untracked changes separately. An upstream alone does not establish a review target.
+Use native Git at the repository or submodule root. Respect the requested paths, revisions and staging scope. For a full local review, check staged, unstaged and untracked changes separately. When edits overlap, compare HEAD, index and working tree to distinguish staged-only risks from regressions still present in the working tree. An upstream alone does not establish a review target.
 
 ## Read-only queries
 
